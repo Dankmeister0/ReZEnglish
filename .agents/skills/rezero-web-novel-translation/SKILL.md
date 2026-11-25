@@ -1,6 +1,6 @@
 ---
 name: rezero-web-novel-translation
-description: Add missing official Re:Zero web-novel chapter translations to this reader by extracting source text, filtering its glossary, writing numbered chapter files, and registering them in the reader.
+description: Translate missing official Re:Zero web-novel chapters, register them in the reader, update the glossary as needed, and push the verified changes.
 ---
 
 # Re:Zero Web Novel Translation
@@ -9,7 +9,9 @@ Use this skill from the root of the ReZeroReader repository when the task is to 
 
 ## Extract missing source chapters
 
-Start by running the repository's `extract_narou_chapter.py` once without a URL. The script handles source discovery, comparison with `chapters/`, and extraction automatically, including ignoring decimal side-story identifiers. It saves every missing source episode as `N.txt` in a new system temporary directory, prints progress on standard error, and prints the directory path on standard output. Use the files in that directory as the source chapters to translate.
+Run `git status --short` before extracting chapters so you can distinguish pre-existing edits from this run's changes.
+
+Run the repository's `extract_narou_chapter.py` once without a URL. The script handles source discovery, comparison with `chapters/`, and extraction automatically, including ignoring decimal side-story identifiers. It saves every missing source episode as `N.txt` in a new system temporary directory, prints progress on standard error, and prints the directory path on standard output. Use the files in that directory as the source chapters to translate.
 
 ```powershell
 $sourceDir = py .\extract_narou_chapter.py
@@ -61,6 +63,10 @@ Preserve character's speech patterns whenever they speak. The following are exam
 
 Use the filtered glossary entries from extract_relevant_terms.py. It supplies the standard romanization or translation for terms it contains. For a proper noun, title, or term absent from that glossary, use best judgment and standard Re:Zero conventions, including Hepburn romanization and established wiki conventions when known. Flag a genuinely uncertain rendering in a translator's note so it can be checked later.
 
+After translating each chapter, update `glossary.tsv` with names, titles, or recurring terms that need a consistent rendering and have a well-supported translation. Check existing entries first to avoid duplicates, and correct an entry when you can verify it is wrong. Write each entry as one Japanese term and one English rendering separated by a tab, in UTF-8. Record uncertain renderings in the chapter's translator notes until they can be verified.
+
+If you edit the glossary, rerun `extract_relevant_terms.py` against the affected Japanese source. Confirm the expected entries match and check that any longer overlapping term takes precedence over its nested term. Use the updated glossary for subsequent chapters.
+
 ### Formatting and title
 
 - Preserve source paragraph breaks and line breaks.
@@ -103,3 +109,9 @@ Before finishing, verify that:
 - Each new translation is exposed in the library and reader navigation through the `app.js` catalog update.
 
 Remove temporary source files when they are no longer needed. Do not change existing chapter translations or unrelated reader behavior.
+
+## Commit and push
+
+After verification, stage only the new chapter files, reader catalog changes, and any glossary edits from this run. Review the staged diff and commit only those changes with a short, imperative message. Keep pre-existing edits out of the commit.
+
+Review the outgoing commits and push to the branch and remote the user specified, or to the current branch's configured upstream. If the branch has no upstream and the destination is clear, set it on the first push. Use a normal push and confirm it succeeded before reporting completion. Resolve recoverable push failures and report any remaining blocker.
