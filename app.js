@@ -121,7 +121,7 @@ const NUMBERED_CHAPTER_LABEL_OVERRIDES = {
   "292": "Ch. 123A",
 };
 
-const chapterIds = Array.from({ length: 808 }, (_, index) => String(index + 1)).flatMap((id) => [
+const chapterIds = Array.from({ length: 809 }, (_, index) => String(index + 1)).flatMap((id) => [
   id,
   ...(EXTRA_CHAPTERS_AFTER[id] || []),
 ]);
@@ -136,7 +136,7 @@ const arcs = [
   { number: 7, name: "Land of Wolves", start: "498", end: "616" },
   { number: 8, name: "Vincent Vollachia", start: "617", end: "694" },
   { number: 9, name: "The Light of a Nameless Star", start: "695", end: "757" },
-  { number: 10, name: "The Dragon Kingdom of Lugunica", start: "758", end: "808" },
+  { number: 10, name: "The Dragon Kingdom of Lugunica", start: "758", end: "809" },
 ];
 
 const chapterIndex = new Map(chapterIds.map((id, index) => [id, index]));
